@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Onurs Projekte aus der IT-Systemintegration. Prüfe Radkontakt auf einer Wuppertaler Kurve, stelle eine Bestzeit wieder her und verfolge eine verspätete Nachricht.">
+  <meta name="theme-color" content="#f8f6f1">
+  <title>Onur · Projekte aus der Systemintegration</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#start">Zu den Projekten</a>
+<header>
+  <a class="brand" href="./"><img src="mark.svg" height="38" width="38" alt="">Onur</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#versuche">Versuche</a><a href="#tools">Tools</a>
+    <a class="ext" href="https://github.com/Onur160903">GitHub</a>
+  </nav>
+</header>
+<main id="start">
+  <section class="hero" aria-labelledby="headline">
+    <div class="lead">
+      <div class="eyebrow"><em>01</em> WupperMap <i></i> Fahrphysik</div>
+      <h1 id="headline">Wo fehlt dem Rad der <strong>Boden?</strong></h1>
+      <p>Ich bin Onur, Azubi für IT-Systemintegration. Ich baue Werkzeuge, mit denen man Fehler nachstellen kann. Mein erster Testfall ist eine Kurve in Wuppertal.</p>
+      <p>Bei <b>456,96 m</b> verliert das rechte Vorderrad im Modell den Kontakt. Wechsle die Fahrbahn und beobachte das Rad.</p>
+      <div class="links"><a id="physics" class="primary" href="https://onur160903.github.io/WupperMap/physik.html?way=35111852">Zeitlupe öffnen <span aria-hidden="true">→</span></a>
+      <a class="text" href="https://onur160903.github.io/WupperMap/gebiet.html?way=35111852&amp;n=100">100 Abschnitte prüfen</a></div>
+    </div>
+    <figure id="road">
+      <div class="top"><b>Hipkendahl</b><span id="position">Wuppertal</span></div>
+      <canvas id="car" aria-label="Draufsicht auf den Wagen in der Kurve"></canvas>
+      <div class="dash">
+        <div class="switch" aria-label="Versuch auswählen" role="group">
+          <button aria-pressed="true">Vorher</button><button>Nachher</button><button>Gleicher Start</button>
+        </div>
+        <div class="timeline">
+          <output id="contacts" for="seek"></output>
+          <input type="range" min="0" max="30" value="0" step="1" id="seek" aria-label="Zeit im Physikversuch">
+          <output id="time" for="seek">0 ms</output>
+        </div>
+        <p id="roadnote" aria-live="polite">Messwerte aus dem Fahrphysikversuch werden geladen.</p>
+      </div>
+    </figure>
+  </section>
+  <div class="info"><span>Eigene Testszene in Cannon · <a href="https://github.com/Onur160903/WupperMap/blob/main/PHYSIK.md">Messverfahren</a></span><span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://github.com/Onur160903/WupperMap/tree/main/city">Geobasis NRW</a> · <a href="https://github.com/Onur160903/WupperMap#sources-and-rights">Datenlizenzen</a></span></div>
+  <noscript>Für die Regler und Beispiele bitte JavaScript aktivieren. Die Links führen direkt zu den Projekten.</noscript>
+  <section id="versuche" class="examples" aria-label="Weitere Versuche">
+    <article id="restore">
+      <div class="eyebrow"><em>02</em> RestoreLab <i></i> Python</div>
+      <h2>Server läuft. Rekord weg?</h2>
+      <p>Ein Dienst speichert die letzte Bestzeit. Nach einem Neustart liest er die Sicherung. Probiere drei aufgezeichnete Ergebnisse aus.</p>
+      <div class="box">
+        <div class="switch" aria-label="Sicherung auswählen" role="group">
+          <button>Aktuell</button><button aria-pressed="true">Älter</button><button>Lückenhaft</button>
+        </div>
+        <dl><div><dt>Vor dem Stopp</dt><dd id="lap"></dd></div><div><dt>Nach dem Neustart</dt><dd id="record"></dd></div></dl>
+        <p id="recovery" aria-live="polite"></p>
+      </div>
+      <a class="text ext" id="try" href="https://onur160903.github.io/RestoreLab/?lang=de#service">Wiederherstellung prüfen</a>
+    </article>
+    <article id="pocket">
+      <div class="eyebrow"><em>03</em> Pocket Chat Core <i></i> Java</div>
+      <h2>Zu spät bestätigt.</h2>
+      <p>Nach dem Senden bricht die Verbindung ab. Was passiert mit dem nächsten Entwurf, wenn die erste Bestätigung doch noch ankommt?</p>
+      <div class="box">
+        <div class="switch" aria-label="Schritt der Java-Aufzeichnung" role="group">
+          <button aria-pressed="true">Senden</button><button>Abbruch</button><button>Bestätigt</button>
+        </div>
+        <dl><div><dt>Gesendet</dt><dd id="sent"></dd></div><div><dt>Im Eingabefeld</dt><dd id="draft"></dd></div></dl>
+        <p id="delivery" aria-live="polite"></p>
+      </div>
+      <a class="text ext" href="https://github.com/Onur160903/pocket-chat-core#run-locally">Java-Beispiel starten</a>
+    </article>
+  </section>
+  <section id="tools">
+    <h2>Zwei Tools fürs Heimlabor</h2>
+    <p>Beide laufen mit Python ab 3.11 unter Windows und Linux. Die Befehle startest du im jeweiligen Projektordner.</p>
+    <a class="tool" href="https://github.com/Onur160903/LoopWatch#schnellstart">
+      <b><small>04</small> LoopWatch</b><span>Drei Dienste prüfen und die Erholung nach sechs Sekunden Ausfall messen.</span>
+      <code>python loopwatch.py</code><span aria-hidden="true">↗</span>
+    </a>
+    <a class="tool" href="https://github.com/Onur160903/NetCheck#schnellstart">
+      <b><small>05</small> NetCheck</b><span>Lokales TCP, Namensauflösung und Standardroute prüfen. Berichte ohne IP-Adressen vergleichen.</span>
+      <code>python netcheck.py</code><span aria-hidden="true">↗</span>
+    </a>
+  </section>
+</main>
+<footer><span>Onur · IT-Systemintegration</span><a href="https://github.com/Onur160903/Onur160903.github.io">Quellcode und Testdaten</a></footer>
+</body>
+</html>
