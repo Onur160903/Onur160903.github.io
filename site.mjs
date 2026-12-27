@@ -1,4 +1,4 @@
-import {inspectWheels,shortHit} from './radbild.mjs'
+import {inspectWheels,shortHit,names} from './radbild.mjs'
 const $=id=>document.getElementById(id)
 const text=(id,value)=>$(id).textContent=value
 
@@ -29,6 +29,22 @@ load('road','hipkendahl.json','roadnote',({traces})=>{
     const t=Number($('seek').value)
     const {track,frames,s}=traces[side]
     const f=frames[t]
+    $('strips').replaceChildren(...names.map((name,wheel)=>{
+      const row=document.createElement('div'),band=document.createElement('span')
+      const status=document.createElement('b')
+      status.dataset.hit=f.hits[wheel].hit!==null
+      status.textContent=f.hits[wheel].hit===null?'Fehlt':'Kontakt'
+      band.className='band'
+      band.setAttribute('aria-hidden','true')
+      frames.forEach((frame,i)=>{
+        const mark=document.createElement('i')
+        mark.classList.toggle('gap',frame.hits[wheel].hit===null)
+        mark.classList.toggle('now',i===t)
+        band.append(mark)
+      })
+      row.append(name,band,status)
+      return row
+    }))
     const pair=[traces[0].frames[t],traces[side===2?2:1].frames[t]]
     inspectWheels($('car'),track,pair,side===0?0:1,1)
     const label='Vorne rechts · '+shortHit(f.hits[1])
@@ -46,7 +62,7 @@ load('road','hipkendahl.json','roadnote',({traces})=>{
     $('physics').href='https://onur160903.github.io/WupperMap/physik.html?way=35111852'+(side===2?'&same=1':'')
     const n=traces[i].frames.reduce((n,f)=>n+hits(f),0)
     const explanation=[
-      'Alte Kurve. Ziehe den Regler und beobachte, welche Räder den Kontakt verlieren.',
+      'Zieh den Regler nach rechts. Helle Lücken zeigen, wann ein Rad den Boden verliert.',
       'Neue Kurve auf der eigenen Fahrlinie. Der Wagen startet 1,61 m versetzt.',
       'Neue Kurve mit dem alten Start. Zuerst verfehlen beide Vorderräder die Straße.'
     ]

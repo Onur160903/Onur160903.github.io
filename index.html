@@ -3,56 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Onurs Projekte aus der IT-Systemintegration. Prüfe Radkontakt auf einer Wuppertaler Kurve, stelle eine Bestzeit wieder her und verfolge eine verspätete Nachricht.">
-  <meta name="theme-color" content="#f8f6f1">
-  <title>Onur · Projekte aus der Systemintegration</title>
+  <meta name="description" content="Ich bin Onur, Azubi für IT-Systemintegration. Auf meiner Karte von Wuppertal kannst du Fahrphysik testen. Vier weitere Projekte zeigen, wie ich IT-Fehler nachstelle.">
+  <meta name="theme-color" content="#f8f8f3">
+  <title>Onur — IT-Systemintegration und eigene Projekte</title>
   <link rel="icon" href="mark.svg">
-  <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
   <script type="module" src="site.mjs"></script>
 </head>
 <body>
-<a class="skip" href="#start">Zu den Projekten</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19h14V5"/></symbol>
+</svg>
+<a class="skip" href="#start">Zum Inhalt</a>
 <header>
-  <a class="brand" href="./"><img src="mark.svg" height="38" width="38" alt="">Onur</a>
+  <a class="brand" href="./"><img src="mark.svg" height="38" width="38" alt="">onur160903</a>
   <nav aria-label="Hauptnavigation">
-    <a href="#versuche">Versuche</a><a href="#tools">Tools</a>
-    <a class="ext" href="https://github.com/Onur160903">GitHub</a>
+    <a href="#projekte">Projekte</a><a href="#tools">Tools</a>
+    <a href="https://github.com/Onur160903">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
   </nav>
 </header>
 <main id="start">
-  <section class="hero" aria-labelledby="headline">
-    <div class="lead">
-      <div class="eyebrow"><em>01</em> WupperMap <i></i> Fahrphysik</div>
-      <h1 id="headline">Wo fehlt dem Rad der <strong>Boden?</strong></h1>
-      <p>Ich bin Onur, Azubi für IT-Systemintegration. Ich baue Werkzeuge, mit denen man Fehler nachstellen kann. Mein erster Testfall ist eine Kurve in Wuppertal.</p>
-      <p>Bei <b>456,96 m</b> verliert das rechte Vorderrad im Modell den Kontakt. Wechsle die Fahrbahn und beobachte das Rad.</p>
-      <div class="links"><a id="physics" class="primary" href="https://onur160903.github.io/WupperMap/physik.html?way=35111852">Zeitlupe öffnen <span aria-hidden="true">→</span></a>
-      <a class="text" href="https://onur160903.github.io/WupperMap/gebiet.html?way=35111852&amp;n=100">100 Abschnitte prüfen</a></div>
+  <section class="atlas" aria-labelledby="headline">
+    <div class="bio">
+      <h1 id="headline">Onur<span aria-hidden="true">.</span></h1>
+      <p>Ich mache eine Ausbildung zum Fachinformatiker für Systemintegration. Hier zeige ich, wie ich Fehler finde und nachstelle, vom Spielauto bis zum Server.</p>
     </div>
-    <figure id="road">
-      <div class="top"><b>Hipkendahl</b><span id="position">Wuppertal</span></div>
-      <canvas id="car" aria-label="Draufsicht auf den Wagen in der Kurve"></canvas>
+    <nav id="projekte" aria-label="Projektverzeichnis">
+      <a href="#wuppermap"><small>01</small>WupperMap<span>Fahrphysik</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <a href="#restore"><small>02</small>RestoreLab<span>Backups</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <a href="#pocket"><small>03</small>Pocket Chat<span>Java</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <a href="#loopwatch"><small>04</small>LoopWatch<span>Monitoring</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <a href="#netcheck"><small>05</small>NetCheck<span>Netzwerk</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+    </nav>
+    <figure class="print" aria-label="WupperMap mit drei anklickbaren Teststrecken in Wuppertal">
+      <div class="sheet">
+        <img src="wuppertal.webp" width="2100" height="1620" alt="Reliefkarte von Wuppertal mit dem Straßennetz und der Wupper" fetchpriority="high">
+        <b class="mapname">WupperMap</b>
+        <div class="north" aria-hidden="true">N<svg viewBox="0 0 20 24"><path fill="currentColor" stroke="none" d="M10 0 19 24 10 18 1 24Z"/></svg></div>
+        <div class="scale">1 km</div>
+        <a class="pin hip" href="#wuppermap">Hipkendahl <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a class="pin uel" href="https://onur160903.github.io/WupperMap/fahrzeugtest.html?way=139513886" aria-label="Uellendahl im Fahrzeugtest öffnen">Uellendahl <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="pin ost" href="https://onur160903.github.io/WupperMap/knotencheck.html?way=154867857" aria-label="Oststraße im Knotencheck öffnen">Oststraße <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <figcaption>
+        <div>Wuppertal <small><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://github.com/Onur160903/WupperMap#sources-and-rights">Geobasis NRW</a></small></div>
+        <a class="ext" href="https://onur160903.github.io/WupperMap/stadtcheck.html">Zur Fehlerkarte</a>
+      </figcaption>
+    </figure>
+  </section>
+  <noscript>Für die Regler und Beispiele bitte JavaScript aktivieren. Die Links führen direkt zu den Projekten.</noscript>
+  <section id="wuppermap">
+    <div class="eyebrow"><em>01</em> WupperMap <i></i> Fahrphysik</div>
+    <div class="headline"><h2>Die Kurve am Hipkendahl</h2>
+      <p>Nach 456,96 m verliert das rechte Vorderrad im Modell den Kontakt. Was ändert sich, wenn wir die Kurve weiter machen?</p>
+    </div>
+    <figure id="road" data-picture aria-label="Radkontakt in 31 Messungen über 250 Millisekunden">
+      <div class="scene">
+        <canvas id="car" aria-label="Draufsicht auf den Wagen in der Kurve"></canvas>
+        <div class="top"><b>Hipkendahl</b><span id="position">Wuppertal</span></div>
+      </div>
       <div class="dash">
         <div class="switch" aria-label="Versuch auswählen" role="group">
           <button aria-pressed="true">Vorher</button><button>Nachher</button><button>Gleicher Start</button>
         </div>
-        <div class="timeline">
-          <output id="contacts" for="seek"></output>
-          <input type="range" min="0" max="30" value="0" step="1" id="seek" aria-label="Zeit im Physikversuch">
-          <output id="time" for="seek">0 ms</output>
-        </div>
+        <div class="readout"><output id="contacts" for="seek">Radkontakt</output><output id="time" for="seek">0 ms</output></div>
+        <div id="strips"></div>
+        <input type="range" min="0" max="30" value="0" step="1" id="seek" aria-label="Zeit im Physikversuch">
         <p id="roadnote" aria-live="polite">Messwerte aus dem Fahrphysikversuch werden geladen.</p>
       </div>
     </figure>
+    <div class="links"><a id="physics" class="ext" href="https://onur160903.github.io/WupperMap/physik.html?way=35111852">Zeitlupe öffnen</a>
+      <a class="ext" href="https://onur160903.github.io/WupperMap/spieltest.html?way=35111852">Eigenes Auto testen</a>
+      <a class="ext" href="https://onur160903.github.io/WupperMap/gebiet.html?way=35111852&amp;n=100">100 Abschnitte prüfen</a>
+      <a class="source" href="https://github.com/Onur160903/WupperMap/blob/main/PHYSIK.md">Messverfahren in Cannon</a>
+    </div>
   </section>
-  <div class="info"><span>Eigene Testszene in Cannon · <a href="https://github.com/Onur160903/WupperMap/blob/main/PHYSIK.md">Messverfahren</a></span><span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap-Mitwirkende</a> · <a href="https://github.com/Onur160903/WupperMap/tree/main/city">Geobasis NRW</a> · <a href="https://github.com/Onur160903/WupperMap#sources-and-rights">Datenlizenzen</a></span></div>
-  <noscript>Für die Regler und Beispiele bitte JavaScript aktivieren. Die Links führen direkt zu den Projekten.</noscript>
   <section id="versuche" class="examples" aria-label="Weitere Versuche">
     <article id="restore">
       <div class="eyebrow"><em>02</em> RestoreLab <i></i> Python</div>
-      <h2>Server läuft. Rekord weg?</h2>
-      <p>Ein Dienst speichert die letzte Bestzeit. Nach einem Neustart liest er die Sicherung. Probiere drei aufgezeichnete Ergebnisse aus.</p>
+      <h2>Wo ist die Bestzeit?</h2>
+      <p>Im Rennspiel fehlt die schnellste Runde. Wähle eine Sicherung und prüfe, welche Zeit der Server nach dem Neustart kennt.</p>
       <div class="box">
         <div class="switch" aria-label="Sicherung auswählen" role="group">
           <button>Aktuell</button><button aria-pressed="true">Älter</button><button>Lückenhaft</button>
@@ -64,7 +96,7 @@
     </article>
     <article id="pocket">
       <div class="eyebrow"><em>03</em> Pocket Chat Core <i></i> Java</div>
-      <h2>Zu spät bestätigt.</h2>
+      <h2>Einmal gesendet, zweimal da?</h2>
       <p>Nach dem Senden bricht die Verbindung ab. Was passiert mit dem nächsten Entwurf, wenn die erste Bestätigung doch noch ankommt?</p>
       <div class="box">
         <div class="switch" aria-label="Schritt der Java-Aufzeichnung" role="group">
@@ -77,15 +109,16 @@
     </article>
   </section>
   <section id="tools">
-    <h2>Zwei Tools fürs Heimlabor</h2>
+    <div class="eyebrow">04 &amp; 05 / Python</div>
+    <h2>Fürs Heimlabor</h2>
     <p>Beide laufen mit Python ab 3.11 unter Windows und Linux. Die Befehle startest du im jeweiligen Projektordner.</p>
-    <a class="tool" href="https://github.com/Onur160903/LoopWatch#schnellstart">
+    <a id="loopwatch" class="tool" href="https://github.com/Onur160903/LoopWatch#schnellstart">
       <b><small>04</small> LoopWatch</b><span>Drei Dienste prüfen und die Erholung nach sechs Sekunden Ausfall messen.</span>
-      <code>python loopwatch.py</code><span aria-hidden="true">↗</span>
+      <code>python loopwatch.py</code><svg aria-hidden="true"><use href="#external"/></svg>
     </a>
-    <a class="tool" href="https://github.com/Onur160903/NetCheck#schnellstart">
+    <a id="netcheck" class="tool" href="https://github.com/Onur160903/NetCheck#schnellstart">
       <b><small>05</small> NetCheck</b><span>Lokales TCP, Namensauflösung und Standardroute prüfen. Berichte ohne IP-Adressen vergleichen.</span>
-      <code>python netcheck.py</code><span aria-hidden="true">↗</span>
+      <code>python netcheck.py</code><svg aria-hidden="true"><use href="#external"/></svg>
     </a>
   </section>
 </main>
