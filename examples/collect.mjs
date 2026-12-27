@@ -33,7 +33,7 @@ function emit(file,data){
   }else write(file,data)
 }
 emit('hipkendahl.json',JSON.stringify(road,(_,v)=>typeof v==='number'?+v.toFixed(7):v)+'\n')
-for(const name of ['radbild.mjs','manrope.woff2','OFL-Manrope.txt']){
+for(const name of ['radbild.mjs','archivo.woff2','OFL-archivo.txt','ibm-plex-mono.woff2','OFL-ibm-plex-mono.txt']){
   const data=read('../WupperMap/'+name)
   emit(name,name.endsWith('woff2')?data:data.toString().replaceAll('\r\n','\n').replace(/[ \t]+$/gm,''))
 }

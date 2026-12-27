@@ -8,7 +8,9 @@ Der [lokale Start und die Prüfungen](./README.md#lokal-starten-und-prüfen) fun
 | RestoreLab | Aktuell 81,050 s, ältere Sicherung 83,420 s, fehlende Straße blockiert den Neustart. |
 | Pocket Chat Core | Der zweite Sendeversuch bleibt beim Abbruch gesperrt. Nach der Bestätigung bleibt der neue Entwurf bestehen. |
 
-Chrome hat alle neun Schaltflächen bei zehn Breiten von 320 bis 1440 Pixeln im hellen und dunklen Modus geprüft. Die 180 Auswahlen, die Tastatursteuerung des Zeitreglers und die Zeichnung funktionierten ohne horizontalen Seitenüberlauf. Ein absichtlich blockierter Abruf der Fahrdaten ließ die Wiederherstellung weiter bedienbar. Edge hat die erste Ansicht in beiden Farben auf zwei Breiten geprüft.
+Im Browser wurden alle neun Schaltflächen bei zwölf Breiten von 320 bis 1440 Pixeln im hellen und dunklen Modus geprüft. Die 216 Auswahlen, Tastatursteuerung, Kartenmarken und Radzeichnung funktionierten ohne horizontalen Seitenüberlauf. Ein absichtlich blockierter Abruf der Fahrdaten ließ die Wiederherstellung weiter bedienbar.
+
+Die Geländekarte ließ sich mit Python 3.12, NumPy 2.4.2 und Pillow 12.1.1 aus dem WupperMap-Datenstand bytegleich nachbauen. Die Abgleiche für die beiden lokalen Schriften, die Radzeichnung, die Messreihen und die Java-Aufzeichnung bestanden.
 
 Die Browser zeigen Aufzeichnungen. WupperMap misst im eigenen Physikversuch, der lokale RestoreLab-Befehl startet den Testdienst neu und das Java-Beispiel prüft Zustandswechsel. Eine Fahrt mit einem Fahrzeug des Zielspiels und eine Prüfung auf einem physischen Handy stehen aus.
 

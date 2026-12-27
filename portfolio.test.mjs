@@ -35,10 +35,15 @@ test('all local page assets, script imports, traces and anchor targets resolve o
   for (const [, id] of script.matchAll(/(?:\btext|\$)\(\s*['"](\w+)['"]/g)) {
     assert.ok(ids.includes(id), id)
   }
-  for (const file of ['site.css', 'site.mjs', 'radbild.mjs', 'manrope.woff2',
+  for (const file of ['site.css', 'site.mjs', 'radbild.mjs', 'archivo.woff2', 'ibm-plex-mono.woff2', 'wuppertal.webp',
     'hipkendahl.json', 'service.json', 'pocket.json']) assert.ok(local.has(file), file)
-  assert.equal(read('manrope.woff2').slice(0, 4), 'wOF2')
-  assert.match(read('OFL-Manrope.txt'), /SIL Open Font License/)
+  for(const name of ['archivo','ibm-plex-mono']){
+    assert.equal(read(name+'.woff2').slice(0,4),'wOF2')
+    assert.match(read('OFL-'+name+'.txt'), /SIL OPEN FONT LICENSE/i)
+  }
+  assert.equal(read('wuppertal.webp').slice(0,4),'RIFF')
+  assert.match(html,/knotencheck\.html\?way=154867857/)
+  assert.match(html,/fahrzeugtest\.html\?way=139513886/)
 })
 
 test('controls match the three traces, restore cases and chat steps', () => {

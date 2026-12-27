@@ -2,6 +2,8 @@
 
 [Portfolio öffnen](https://onur160903.github.io/) · [GitHub-Profil](https://github.com/Onur160903) · [Prüfstand](./STATUS.md)
 
+Die Karte verbindet drei Stellen mit verschiedenen Tests. **Hipkendahl** springt zum Radvergleich direkt auf dieser Seite. **Uellendahl** zeigt den Vergleich von vier Fahrzeugen. **Oststraße** öffnet die Fahrwege an einer Kreuzung. Im [Spieltest](https://onur160903.github.io/WupperMap/spieltest.html?way=35111852) lässt sich eine eigene lokale Aufnahme neben das Modell legen.
+
 ### Drei Versuche im Browser
 
 1. **[WupperMap](https://onur160903.github.io/WupperMap/physik.html?way=35111852)** zeigt die Kurve Hipkendahl. Bewege den Regler von 0 bis 250 ms. Die Punkte am Wagen zeigen, welche Räder die Fahrbahn treffen. Wechsle von **Vorher** auf **Nachher** und anschließend auf **Gleicher Start**. Die überarbeitete Kurve liefert 124 von 124 Treffern auf ihrer eigenen Fahrlinie. Mit dem alten Start bleiben es 99. Die 1,61 m Unterschied zwischen den Startpunkten sind beim Vergleich wichtig. Die [Gebietsprüfung](https://onur160903.github.io/WupperMap/gebiet.html?way=35111852&n=100) findet weitere Stellen für Testfahrten.
@@ -28,9 +30,9 @@ Diese optionalen Schritte sind für ein frisches Arbeitsverzeichnis vorgesehen. 
 
 ```sh
 git clone https://github.com/Onur160903/WupperMap.git ../WupperMap
-git -C ../WupperMap checkout --detach 182079cd38dde9a62d3f904c1816c0e59f72325d
+git -C ../WupperMap checkout --detach 515132191f7d8bbefdc277512f22e2b947615914
 git clone https://github.com/Onur160903/RestoreLab.git ../RestoreLab
-git -C ../RestoreLab checkout --detach 5877830efefd9c3a2be6b71fb04d0ddb26c1f61c
+git -C ../RestoreLab checkout --detach 46d1cb057e464a00a933da568c46ef6f3eac0a5b
 node examples/collect.mjs --check
 
 git clone https://github.com/Onur160903/pocket-chat-core.git ../pocket-chat-core
@@ -41,8 +43,18 @@ java -cp ../pocket-chat-core/build examples/PocketTrace.java --check
 
 Um die Aufzeichnungen bewusst neu zu erstellen, verwende `node examples/collect.mjs` und `java -cp ../pocket-chat-core/build examples/PocketTrace.java --write`. Anschließend die Änderungen mit `git diff` und den Tests prüfen.
 
+### Wuppertal-Karte nachbauen
+
+Aus dem oben ausgecheckten WupperMap-Bestand liest [karte.py](./examples/karte.py) Geländehöhen, Gewässer, Gleise und Straßen. Das Programm zeichnet einen 14 × 10,8 km großen Ausschnitt mit Norden oben und hebt die drei verlinkten Straßen hervor. Die Seite liefert die fertige Datei lokal aus. Für eine Neuberechnung im Portfolio-Ordner mit einer Python-Umgebung ausführen.
+
+```sh
+python -m pip install numpy==2.4.2 Pillow==12.1.1
+python examples/karte.py
+git diff --stat -- wuppertal.webp
+```
+
 ### Quellen
 
-- Die abgeleiteten Straßendaten in [hipkendahl.json](./hipkendahl.json) stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geometrie © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright). Geländehöhen von Geobasis NRW aus DGM1 unter [Datenlizenz Deutschland – Zero 2.0](https://www.govdata.de/dl-de/zero-2-0). [Ausgangsdaten und Verfahren](https://github.com/Onur160903/WupperMap#sources-and-rights).
+- Die abgeleiteten Straßendaten in [hipkendahl.json](./hipkendahl.json) und das Straßenbild in [wuppertal.webp](./wuppertal.webp) stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Geometrie © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright). Geländehöhen von Geobasis NRW aus DGM1 unter [Datenlizenz Deutschland – Zero 2.0](https://www.govdata.de/dl-de/zero-2-0). [Ausgangsdaten und Verfahren](https://github.com/Onur160903/WupperMap#sources-and-rights).
 - Die Radansicht stammt aus WupperMap. Die Ergebnisse beziehen sich auf die [Cannon-Testszene](https://github.com/Onur160903/WupperMap/blob/main/PHYSIK.md).
-- [Manrope](./OFL-Manrope.txt) unter SIL Open Font License 1.1. Die Beispiele für Rennzeiten und Nachrichten verwenden erfundene Inhalte.
+- [Archivo](./OFL-archivo.txt) und [IBM Plex Mono](./OFL-ibm-plex-mono.txt) unter SIL Open Font License 1.1. Die Beispiele für Rennzeiten und Nachrichten verwenden erfundene Inhalte.
