@@ -1,9 +1,11 @@
 # Prüfstand vom 27. Dezember 2026
 
-Der [lokale Start und die Prüfungen](./README.md#lokal-starten-und-prüfen) funktionieren mit Node.js 24.15, Python 3.12 und Chrome. Alle sieben Offline-Tests bestanden. Die Quellvergleiche mit WupperMap, RestoreLab und Pocket Chat Core liefen erfolgreich. Die genauen Git-Stände sind in der [Anleitung](./README.md#aufzeichnungen-gegen-die-quellen-prüfen) festgehalten.
+Der [lokale Start und die Prüfungen](./README.md#lokal-starten-und-prüfen) funktionieren mit Node.js 24.15, Python 3.12 und Chrome. Alle zehn Offline-Tests bestanden. Die Quellvergleiche mit WupperMap, RestoreLab und Pocket Chat Core liefen erfolgreich. Die genauen Git-Stände sind in der [Anleitung](./README.md#aufzeichnungen-gegen-die-quellen-prüfen) festgehalten.
 
 | Versuch | Geprüftes Ergebnis |
 | --- | --- |
+| Westkotter Straße | Der Einstieg führt zur 3D-Fahrt mit absichtlicher Testlücke. Bei trockener Fahrt stimmen die vier Messpunkte nach dem Schließen wieder mit der Fahrbahn überein. |
+| Spurversuch | 21 Startpositionen des Sportwagens mit je 31 Aufnahmen. Die Mitte ergibt 115, +60 cm ergeben 121 und +70 cm ergeben 124 von 124 Treffern. In Chrome wurden 216 Kombinationen und 24 Bildschirmgrößen geprüft. |
 | Hipkendahl | 31 Zeitpunkte mit je vier Rädern pro Variante. 67, 124 und 99 Treffer. Beim alten Start fehlen auf der neuen Kurve zunächst beide vorderen Kontakte. |
 | RestoreLab | Aktuell 81,050 s, ältere Sicherung 83,420 s, fehlende Straße blockiert den Neustart. |
 | Pocket Chat Core | Der zweite Sendeversuch bleibt beim Abbruch gesperrt. Nach der Bestätigung bleibt der neue Entwurf bestehen. |

@@ -89,3 +89,5 @@ load('pocket','pocket.json','delivery',({sent,steps})=>i=>{
     step.accepted?'Die erste Nachricht ist bestätigt. Der neue Entwurf bleibt erhalten.':
     'Die Nachricht ist unterwegs. Die Eingabe bleibt bis zur Bestätigung stehen.')
 })
+
+import './spur.mjs'

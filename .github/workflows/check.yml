@@ -13,4 +13,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node --check site.mjs
-      - run: node --test portfolio.test.mjs
+      - run: node --test *.test.mjs

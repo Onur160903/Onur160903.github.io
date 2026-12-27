@@ -167,3 +167,20 @@ footer a{text-decoration:underline}
   #projekte svg{transition:transform .28s cubic-bezier(.15,.82,.22,1)}
   #projekte a:hover svg{transform:translate(-6px,3px)}
 }
+.ride{display:inline-flex;align-items:center;gap:12px;padding:12px 19px;min-height:46px;background:var(--blue);color:white;margin-top:1.15em;font-weight:640}
+.ride:hover{background:var(--ink);color:white}
+.west{display:grid;align-items:center;grid-template-columns:52% 42%;gap:6%;padding:0 0 clamp(32px,4vw,70px);border-bottom:1px solid var(--rule);margin:0 0 clamp(32px,4vw,70px)}
+.shot{display:block;position:relative}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{outline:3px solid var(--blue);outline-offset:3px}
+.west small{font:var(--mono);color:var(--blue);text-transform:uppercase}
+.west h2{margin:.25em 0 .4em}
+.west p{font-size:clamp(1rem,1.28vw,1.26rem);max-width:51ch;color:var(--second)}
+.west .links{margin-top:16px;gap:9px 23px}
+@media(min-width:881px) and (max-width:1150px){
+  .west{grid-template-columns:48% 48%;gap:4%}
+}
+@media(max-width:880px){
+ .west{display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ .west .links a{padding:9px 0}
+}
