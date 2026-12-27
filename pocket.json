@@ -1,0 +1,9 @@
+{
+  "commit": "ad61985bab65724081c9d13f13ed47fab93db37d",
+  "sent": "Teste die Strecke.",
+  "steps": [
+    {"delivery":"SENDING","draft":"Teste die Strecke.","blocked":false,"accepted":false},
+    {"delivery":"UNCERTAIN","draft":"Prüfe auch die Kurve.","blocked":true,"accepted":false},
+    {"delivery":"READY","draft":"Prüfe auch die Kurve.","blocked":false,"accepted":true}
+  ]
+}
